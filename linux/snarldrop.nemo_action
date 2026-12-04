@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Kirim via SnarlDrop 🐾
+Comment=Kirim file atau folder ke HP lewat Wi-Fi
+Exec=/home/snarl/.local/bin/snarldrop-send %F
+Icon-Name=emblem-shared
+Selection=notnone
+Extensions=any;
+EscapeSpaces=false

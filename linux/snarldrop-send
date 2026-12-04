@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.expanduser("~/.local/bin"))
+from snarldrop_core import discover_local_devices, send_paths_to_target
+
+paths = [p for p in sys.argv[1:] if os.path.exists(p)]
+if not paths:
+    sys.exit(0)
+
+devices = discover_local_devices()
+if not devices:
+    os.system('notify-send "SnarlDrop Wi-Fi 🐾" "Tidak ada HP SnarlDrop aktif di Wi-Fi ini."')
+    sys.exit(1)
+
+if len(devices) == 1:
+    target_id = next(iter(devices.keys()))
+else:
+    # Jika terdeteksi lebih dari 1 perangkat di Wi-Fi, tampilkan pilihan cepat
+    rows = []
+    for k, (ip, _) in devices.items():
+        rows.extend([k, ip])
+    try:
+        target_id = subprocess.check_output([
+            "zenity", "--list",
+            "--title=SnarlDrop Wi-Fi 🐾",
+            "--text=Pilih perangkat tujuan:",
+            "--column=Perangkat", "--column=IP Wi-Fi",
+            *rows
+        ], stderr=subprocess.DEVNULL).decode().strip()
+    except Exception:
+        sys.exit(0)
+
+if target_id:
+    send_paths_to_target(paths, target_id)

@@ -1,0 +1,7 @@
+R_DEF: Internal format may change without notice
+local
+drawable ic_snarldrop_bg
+drawable ic_snarldrop_fg
+mipmap ic_launcher
+mipmap ic_launcher_round
+xml file_paths

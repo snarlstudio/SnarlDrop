@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "com.local.androiddrop.app-merged_res-31:/xml_file_paths.xml.flat",
+        "source": "com.local.androiddrop.app-main-33:/xml/file_paths.xml"
+    }
+]
