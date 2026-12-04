@@ -21,8 +21,8 @@ import java.util.zip.ZipInputStream
 import kotlin.concurrent.thread
 
 class DropReceiverService : Service() {
-
-    companion object {
+companion object {
+        @Volatile var ownServiceName: String = ""
         var onLogReceived: ((String) -> Unit)? = null
         var isServiceRunning = false
     }
@@ -260,7 +260,8 @@ class DropReceiverService : Service() {
         }
         nsdManager = getSystemService(Context.NSD_SERVICE) as NsdManager
         registrationListener = object : NsdManager.RegistrationListener {
-            override fun onServiceRegistered(info: NsdServiceInfo) {}
+            override fun onServiceRegistered(info: NsdServiceInfo) {
+                ownServiceName = info.serviceName}
             override fun onRegistrationFailed(info: NsdServiceInfo, errorCode: Int) {}
             override fun onServiceUnregistered(info: NsdServiceInfo) {}
             override fun onUnregistrationFailed(info: NsdServiceInfo, errorCode: Int) {}

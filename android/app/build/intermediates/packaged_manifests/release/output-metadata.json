@@ -11,8 +11,8 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 18,
-      "versionName": "4.5-wifi",
+      "versionCode": 22,
+      "versionName": "4.9-wifi",
       "outputFile": "AndroidManifest.xml"
     }
   ],

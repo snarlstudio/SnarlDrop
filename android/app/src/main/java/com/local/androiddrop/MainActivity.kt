@@ -1,5 +1,7 @@
 package com.local.androiddrop
 
+import java.util.concurrent.Executors
+
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -12,6 +14,9 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.os.Bundle
+import java.net.InetAddress
+import java.net.DatagramSocket
+import java.net.DatagramPacket
 import java.util.Locale
 import java.util.Date
 import java.text.SimpleDateFormat
@@ -274,6 +279,10 @@ class MainActivity : AppCompatActivity() {
                     nsdManager?.resolveService(service, object : NsdManager.ResolveListener {
                         override fun onResolveFailed(serviceInfo: NsdServiceInfo, errorCode: Int) {}
                         override fun onServiceResolved(info: NsdServiceInfo) {
+                val resolvedHost = info?.host?.hostAddress?.substringBefore("%") ?: return
+                val resolvedName = info?.serviceName ?: ""
+                if (resolvedName.isNotEmpty() && resolvedName == DropReceiverService.ownServiceName) return
+                if (info?.port == 8765 || isSelfHost(resolvedHost)) return
                             val host = info.host?.hostAddress ?: return
                             discoveredDevices[info.serviceName] = Pair(host, info.port)
                             runOnUiThread { refreshTargetList() }
@@ -295,27 +304,107 @@ class MainActivity : AppCompatActivity() {
         scanSubnetForLaptop()
     }
 
+    private fun probeLaptopHttp(ip: String, port: Int = 8766): String? {
+        return try {
+            val conn = (URL("http://$ip:$port/info").openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 750
+                readTimeout = 750
+            }
+            if (conn.responseCode == 200) {
+                val body = conn.inputStream.bufferedReader().readText()
+                val name = org.json.JSONObject(body).optString("name", "").trim()
+                if (name.isNotEmpty()) name else "Laptop-WiFi"
+            } else {
+                "Laptop-WiFi"
+            }
+        } catch (_: Exception) {
+            try {
+                Socket().use { s -> s.connect(InetSocketAddress(ip, port), 750) }
+                "Laptop-WiFi"
+            } catch (_: Exception) {
+                null
+            }
+        }
+    }
+
+    private fun registerDiscoveredLaptop(name: String, ip: String, port: Int = 8766) {
+        if (isSelfHost(ip) || port == 8765) return
+        val label = "💻 $name ($ip)"
+        discoveredDevices.keys.filter { it.endsWith("($ip)") && it != label }.forEach { discoveredDevices.remove(it) }
+        discoveredDevices[label] = Pair(ip, port)
+        runOnUiThread { refreshTargetList() }
+    }
+
     private fun scanSubnetForLaptop() {
+        // 1. Siaran cepat UDP port 8768 (menemukan Windows/PC dalam < 100ms)
         thread(isDaemon = true) {
             try {
-                val localIp = NetworkInterface.getNetworkInterfaces()?.toList()
-                    ?.flatMap { it.inetAddresses.toList() }
-                    ?.firstOrNull { !it.isLoopbackAddress && it is Inet4Address }
-                    ?.hostAddress ?: return@thread
-                val prefix = localIp.substringBeforeLast(".") + "."
-                for (i in 1..254) {
-                    val candidate = "$prefix$i"
-                    if (candidate == localIp) continue
-                    thread(isDaemon = true) {
-                        try {
-                            Socket().use { s ->
-                                s.connect(InetSocketAddress(candidate, 8766), 300)
+                DatagramSocket().use { sock ->
+                    sock.broadcast = true
+                    sock.soTimeout = 1200
+                    val msg = "SNARLDROP_DISCOVER".toByteArray(Charsets.UTF_8)
+                    val targets = mutableSetOf<InetAddress>()
+                    targets.add(InetAddress.getByName("255.255.255.255"))
+                    val ifaces = NetworkInterface.getNetworkInterfaces()
+                    if (ifaces != null) {
+                        for (iface in ifaces) {
+                            for (ia in iface.interfaceAddresses) {
+                                ia.broadcast?.let { targets.add(it) }
                             }
-                            discoveredDevices["Laptop-WiFi ($candidate)"] = Pair(candidate, 8766)
-                            runOnUiThread { refreshTargetList() }
-                        } catch (_: Exception) {}
+                        }
+                    }
+                    repeat(3) {
+                        for (bcast in targets) {
+                            try {
+                                sock.send(DatagramPacket(msg, msg.size, bcast, 8768))
+                            } catch (_: Exception) {}
+                        }
+                        Thread.sleep(200)
+                    }
+                    val buf = ByteArray(512)
+                    val deadline = System.currentTimeMillis() + 1800
+                    while (System.currentTimeMillis() < deadline) {
+                        try {
+                            val pkt = DatagramPacket(buf, buf.size)
+                            sock.receive(pkt)
+                            val text = String(pkt.data, 0, pkt.length, Charsets.UTF_8).trim()
+                            val senderIp = pkt.address?.hostAddress?.substringBefore("%") ?: continue
+                            if (text.startsWith("SNARLDROP_HERE|") && !isSelfHost(senderIp)) {
+                                val parts = text.split("|")
+                                val pcName = parts.getOrNull(1)?.ifBlank { "Laptop-WiFi" } ?: "Laptop-WiFi"
+                                val pcPort = parts.getOrNull(2)?.toIntOrNull() ?: 8766
+                                registerDiscoveredLaptop(pcName, senderIp, pcPort)
+                            }
+                        } catch (_: Exception) {
+                            break
+                        }
                     }
                 }
+            } catch (_: Exception) {}
+        }
+
+        // 2. Pemindaian TCP port 8766 subnet lokal (cadangan jika UDP diblokir router)
+        thread(isDaemon = true) {
+            try {
+                val myAddrs = getAllLocalAddresses()
+                val prefixes = myAddrs.filter { it.count { c -> c == '.' } == 3 && !it.startsWith("127.") }
+                    .map { it.substringBeforeLast(".") + "." }
+                    .distinct()
+                val pool = Executors.newFixedThreadPool(48)
+                for (prefix in prefixes) {
+                    for (i in 1..254) {
+                        val candidate = "$prefix$i"
+                        if (isSelfHost(candidate)) continue
+                        pool.execute {
+                            val laptopName = probeLaptopHttp(candidate, 8766)
+                            if (laptopName != null) {
+                                registerDiscoveredLaptop(laptopName, candidate, 8766)
+                            }
+                        }
+                    }
+                }
+                pool.shutdown()
             } catch (_: Exception) {}
         }
     }
@@ -536,6 +625,24 @@ class MainActivity : AppCompatActivity() {
         } catch (_: Exception) {
             Toast.makeText(this, "Lokasi: Download/SnarlDrop", Toast.LENGTH_LONG).show()
         }
+    }
+
+    private fun getAllLocalAddresses(): Set<String> {
+        val addrs = mutableSetOf("127.0.0.1", "::1", "0.0.0.0", "localhost")
+        try {
+            val ifaces = NetworkInterface.getNetworkInterfaces() ?: return addrs
+            for (iface in ifaces) {
+                for (addr in iface.inetAddresses) {
+                    addr.hostAddress?.substringBefore("%")?.lowercase()?.let { addrs.add(it) }
+                }
+            }
+        } catch (_: Exception) {}
+        return addrs
+    }
+
+    private fun isSelfHost(host: String): Boolean {
+        val clean = host.substringBefore("%").trim().lowercase()
+        return clean.isEmpty() || clean in getAllLocalAddresses()
     }
 
     override fun onDestroy() {
