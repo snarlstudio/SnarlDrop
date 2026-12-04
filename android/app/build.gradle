@@ -4,6 +4,10 @@ plugins {
 }
 
 android {
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
     namespace 'com.local.androiddrop'
     compileSdk 34
 

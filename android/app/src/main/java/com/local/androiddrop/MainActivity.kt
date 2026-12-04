@@ -12,6 +12,8 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.os.Bundle
+import java.io.FileOutputStream
+import java.io.File
 import android.provider.OpenableColumns
 import android.view.View
 import android.widget.*
