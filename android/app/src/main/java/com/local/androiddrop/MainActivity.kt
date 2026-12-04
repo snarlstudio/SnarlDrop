@@ -1,5 +1,7 @@
 package com.local.androiddrop
 
+import android.net.wifi.WifiManager
+
 import java.util.concurrent.Executors
 
 import android.Manifest
@@ -201,6 +203,14 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener { showReceivedFilesDialog() }
         }
         sendCard.addView(btnReceived)
+        val btnRescan = Button(this).apply {
+            text = "🔄 PINDAI ULANG LAPTOP"
+            setOnClickListener {
+                Toast.makeText(this@MainActivity, "🔍 Memindai laptop di Wi-Fi...", Toast.LENGTH_SHORT).show()
+                scanSubnetForLaptop()
+            }
+        }
+        sendCard.addView(btnRescan)
         container.addView(sendCard)
 
         val logHeader = TextView(this).apply {
@@ -304,27 +314,77 @@ class MainActivity : AppCompatActivity() {
         scanSubnetForLaptop()
     }
 
+    @Volatile private var beaconSocket: DatagramSocket? = null
+    @Volatile private var multicastLock: WifiManager.MulticastLock? = null
+    @Volatile private var autoScanStarted: Boolean = false
+
+    private fun acquireMulticastLock() {
+        try {
+            if (multicastLock == null) {
+                val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+                multicastLock = wm?.createMulticastLock("SnarlDropLock")?.apply {
+                    setReferenceCounted(false)
+                }
+            }
+            if (multicastLock?.isHeld == false) {
+                multicastLock?.acquire()
+            }
+        } catch (_: Exception) {}
+    }
+
+    private fun startPcBeaconListener() {
+        acquireMulticastLock()
+        if (beaconSocket != null && beaconSocket?.isClosed == false) return
+        thread(isDaemon = true) {
+            try {
+                val sock = DatagramSocket(null).apply {
+                    reuseAddress = true
+                    broadcast = true
+                    bind(InetSocketAddress(8769))
+                }
+                beaconSocket = sock
+                val buf = ByteArray(512)
+                while (!sock.isClosed) {
+                    val pkt = DatagramPacket(buf, buf.size)
+                    sock.receive(pkt)
+                    val msg = String(pkt.data, 0, pkt.length, Charsets.UTF_8).trim()
+                    val senderIp = pkt.address?.hostAddress?.substringBefore("%") ?: continue
+                    if (msg.startsWith("SNARLDROP_PC|") && !isSelfHost(senderIp)) {
+                        val parts = msg.split("|")
+                        val pcName = parts.getOrNull(1)?.ifBlank { "Laptop-WiFi" } ?: "Laptop-WiFi"
+                        val pcPort = parts.getOrNull(2)?.toIntOrNull() ?: 8766
+                        registerDiscoveredLaptop(pcName, senderIp, pcPort)
+                    }
+                }
+            } catch (_: Exception) {
+                beaconSocket = null
+            }
+        }
+    }
+
     private fun probeLaptopHttp(ip: String, port: Int = 8766): String? {
         return try {
-            val conn = (URL("http://$ip:$port/info").openConnection() as HttpURLConnection).apply {
-                requestMethod = "GET"
-                connectTimeout = 750
-                readTimeout = 750
+            Socket().use { s ->
+                s.connect(InetSocketAddress(ip, port), 900)
             }
-            if (conn.responseCode == 200) {
-                val body = conn.inputStream.bufferedReader().readText()
-                val name = org.json.JSONObject(body).optString("name", "").trim()
-                if (name.isNotEmpty()) name else "Laptop-WiFi"
-            } else {
+            try {
+                val conn = (URL("http://$ip:$port/info").openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 900
+                    readTimeout = 900
+                }
+                if (conn.responseCode == 200) {
+                    val body = conn.inputStream.bufferedReader().readText()
+                    val name = org.json.JSONObject(body).optString("name", "").trim()
+                    if (name.isNotEmpty()) name else "Laptop-WiFi"
+                } else {
+                    "Laptop-WiFi"
+                }
+            } catch (_: Exception) {
                 "Laptop-WiFi"
             }
         } catch (_: Exception) {
-            try {
-                Socket().use { s -> s.connect(InetSocketAddress(ip, port), 750) }
-                "Laptop-WiFi"
-            } catch (_: Exception) {
-                null
-            }
+            null
         }
     }
 
@@ -336,13 +396,15 @@ class MainActivity : AppCompatActivity() {
         runOnUiThread { refreshTargetList() }
     }
 
-    private fun scanSubnetForLaptop() {
-        // 1. Siaran cepat UDP port 8768 (menemukan Windows/PC dalam < 100ms)
+    private fun runSingleDiscoveryPass() {
+        acquireMulticastLock()
+        startPcBeaconListener()
+
         thread(isDaemon = true) {
             try {
                 DatagramSocket().use { sock ->
                     sock.broadcast = true
-                    sock.soTimeout = 1200
+                    sock.soTimeout = 1500
                     val msg = "SNARLDROP_DISCOVER".toByteArray(Charsets.UTF_8)
                     val targets = mutableSetOf<InetAddress>()
                     targets.add(InetAddress.getByName("255.255.255.255"))
@@ -354,13 +416,13 @@ class MainActivity : AppCompatActivity() {
                             }
                         }
                     }
-                    repeat(3) {
+                    repeat(2) {
                         for (bcast in targets) {
                             try {
                                 sock.send(DatagramPacket(msg, msg.size, bcast, 8768))
                             } catch (_: Exception) {}
                         }
-                        Thread.sleep(200)
+                        Thread.sleep(150)
                     }
                     val buf = ByteArray(512)
                     val deadline = System.currentTimeMillis() + 1800
@@ -384,14 +446,13 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {}
         }
 
-        // 2. Pemindaian TCP port 8766 subnet lokal (cadangan jika UDP diblokir router)
         thread(isDaemon = true) {
             try {
                 val myAddrs = getAllLocalAddresses()
                 val prefixes = myAddrs.filter { it.count { c -> c == '.' } == 3 && !it.startsWith("127.") }
                     .map { it.substringBeforeLast(".") + "." }
                     .distinct()
-                val pool = Executors.newFixedThreadPool(48)
+                val pool = Executors.newFixedThreadPool(64)
                 for (prefix in prefixes) {
                     for (i in 1..254) {
                         val candidate = "$prefix$i"
@@ -406,6 +467,25 @@ class MainActivity : AppCompatActivity() {
                 }
                 pool.shutdown()
             } catch (_: Exception) {}
+        }
+    }
+
+    private fun scanSubnetForLaptop() {
+        runSingleDiscoveryPass()
+        if (!autoScanStarted) {
+            autoScanStarted = true
+            thread(isDaemon = true) {
+                while (!isFinishing && !isDestroyed) {
+                    try {
+                        Thread.sleep(5000)
+                        if (!isFinishing && !isDestroyed) {
+                            runSingleDiscoveryPass()
+                        }
+                    } catch (_: Exception) {
+                        break
+                    }
+                }
+            }
         }
     }
 

@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.local.androiddrop"
-4    android:versionCode="22"
-5    android:versionName="4.9-wifi" >
+4    android:versionCode="24"
+5    android:versionName="5.1-wifi" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="26"
