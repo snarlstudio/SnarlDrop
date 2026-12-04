@@ -34,11 +34,13 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
+      - uses: android-actions/setup-android@v3
       - name: Build Android APK
         working-directory: android
         run: |
+          rm -f local.properties
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: SnarlDrop-Android-apk

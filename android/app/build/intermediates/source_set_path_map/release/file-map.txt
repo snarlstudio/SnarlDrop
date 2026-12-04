@@ -25,10 +25,10 @@ com.local.androiddrop.app-savedstate-1.2.1-23 /home/snarl/.gradle/caches/transfo
 com.local.androiddrop.app-emoji2-1.2.0-24 /home/snarl/.gradle/caches/transforms-3/ebd7e8b0739ea5852a86f1ec4bdee03d/transformed/emoji2-1.2.0/res
 com.local.androiddrop.app-lifecycle-livedata-core-2.6.1-25 /home/snarl/.gradle/caches/transforms-3/f3ddcdc0cb00c0bba2718e83705a1b8b/transformed/lifecycle-livedata-core-2.6.1/res
 com.local.androiddrop.app-drawerlayout-1.1.1-26 /home/snarl/.gradle/caches/transforms-3/f9c558e50eeb8ab228a857c698113eb6/transformed/drawerlayout-1.1.1/res
-com.local.androiddrop.app-pngs-27 /home/snarl/AndroidDropApp/app/build/generated/res/pngs/release
-com.local.androiddrop.app-resValues-28 /home/snarl/AndroidDropApp/app/build/generated/res/resValues/release
-com.local.androiddrop.app-packageReleaseResources-29 /home/snarl/AndroidDropApp/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
-com.local.androiddrop.app-packageReleaseResources-30 /home/snarl/AndroidDropApp/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
-com.local.androiddrop.app-merged_res-31 /home/snarl/AndroidDropApp/app/build/intermediates/merged_res/release
-com.local.androiddrop.app-main-32 /home/snarl/AndroidDropApp/app/src/main/res
-com.local.androiddrop.app-release-33 /home/snarl/AndroidDropApp/app/src/release/res
+com.local.androiddrop.app-pngs-27 /home/snarl/SnarlDrop-Release/android/app/build/generated/res/pngs/release
+com.local.androiddrop.app-resValues-28 /home/snarl/SnarlDrop-Release/android/app/build/generated/res/resValues/release
+com.local.androiddrop.app-packageReleaseResources-29 /home/snarl/SnarlDrop-Release/android/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+com.local.androiddrop.app-packageReleaseResources-30 /home/snarl/SnarlDrop-Release/android/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+com.local.androiddrop.app-merged_res-31 /home/snarl/SnarlDrop-Release/android/app/build/intermediates/merged_res/release
+com.local.androiddrop.app-main-32 /home/snarl/SnarlDrop-Release/android/app/src/main/res
+com.local.androiddrop.app-release-33 /home/snarl/SnarlDrop-Release/android/app/src/release/res

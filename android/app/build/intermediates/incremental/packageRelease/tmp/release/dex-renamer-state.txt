@@ -1,4 +1,4 @@
-#Fri Dec 04 17:38:33 WIB 2026
-base.0=/home/snarl/AndroidDropApp/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
+#Fri Dec 04 17:52:32 WIB 2026
+base.0=/home/snarl/SnarlDrop-Release/android/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
 renamed.0=classes.dex
 path.0=classes.dex

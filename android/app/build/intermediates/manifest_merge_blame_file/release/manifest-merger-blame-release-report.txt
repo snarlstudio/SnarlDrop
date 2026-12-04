@@ -9,35 +9,35 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:3:5-67
-11-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:3:22-64
+11-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:3:5-67
+11-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:3:22-64
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-12-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:4:5-79
-12-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:4:22-76
+12-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:4:5-79
+12-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:4:22-76
 13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-13-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:5:5-77
-13-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:5:22-74
+13-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:5:5-77
+13-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:5:22-74
 14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-14-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:6:5-87
-14-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:6:22-84
+14-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:6:5-87
+14-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:6:22-84
 15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-15-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:7:5-77
-15-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:7:22-74
+15-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:7:5-77
+15-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:7:22-74
 16    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-16-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:8:5-81
-16-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:8:22-78
+16-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:8:5-81
+16-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:8:22-78
 17    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-17-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:9:5-79
-17-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:9:22-76
+17-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:9:5-79
+17-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:9:22-76
 18    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-18-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:10:5-83
-18-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:10:22-80
+18-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:10:5-83
+18-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:10:22-80
 19    <uses-permission
-19-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:11:5-12:38
+19-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:11:5-12:38
 20        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-20-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:11:22-78
+20-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:11:22-78
 21        android:maxSdkVersion="28" />
-21-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:12:9-35
+21-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:12:9-35
 22
 23    <permission
 23-->[androidx.core:core:1.12.0] /home/snarl/.gradle/caches/transforms-3/4dde0fce54f6341b6da19770f76a2130/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
@@ -51,86 +51,86 @@
 27-->[androidx.core:core:1.12.0] /home/snarl/.gradle/caches/transforms-3/4dde0fce54f6341b6da19770f76a2130/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
 28
 29    <application
-29-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:14:5-56:19
+29-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:14:5-56:19
 30        android:allowBackup="true"
-30-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:15:9-35
+30-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:15:9-35
 31        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 31-->[androidx.core:core:1.12.0] /home/snarl/.gradle/caches/transforms-3/4dde0fce54f6341b6da19770f76a2130/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
 32        android:extractNativeLibs="false"
 33        android:icon="@mipmap/ic_launcher"
-33-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:16:9-43
+33-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:16:9-43
 34        android:label="SnarlDrop"
-34-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:18:9-34
+34-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:18:9-34
 35        android:roundIcon="@mipmap/ic_launcher_round"
-35-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:17:9-54
+35-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:17:9-54
 36        android:theme="@style/Theme.Material3.Light.NoActionBar"
-36-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:20:9-65
+36-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:20:9-65
 37        android:usesCleartextTraffic="true" >
-37-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:19:9-44
+37-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:19:9-44
 38        <activity
-38-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:22:9-29:20
+38-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:22:9-29:20
 39            android:name="com.local.androiddrop.MainActivity"
-39-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:23:13-41
+39-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:23:13-41
 40            android:exported="true" >
-40-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:24:13-36
+40-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:24:13-36
 41            <intent-filter>
-41-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:25:13-28:29
+41-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:25:13-28:29
 42                <action android:name="android.intent.action.MAIN" />
-42-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:26:17-69
-42-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:26:25-66
+42-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:26:17-69
+42-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:26:25-66
 43
 44                <category android:name="android.intent.category.LAUNCHER" />
-44-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:27:17-77
-44-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:27:27-74
+44-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:27:17-77
+44-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:27:27-74
 45            </intent-filter>
 46        </activity>
 47
 48        <service
-48-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:31:9-35:56
+48-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:31:9-35:56
 49            android:name="com.local.androiddrop.DropReceiverService"
-49-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:32:13-48
+49-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:32:13-48
 50            android:exported="false"
-50-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:33:13-37
+50-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:33:13-37
 51            android:foregroundServiceType="dataSync"
-51-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:35:13-53
+51-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:35:13-53
 52            android:stopWithTask="false" />
-52-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:34:13-41
+52-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:34:13-41
 53
 54        <receiver
-54-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:37:9-45:20
+54-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:37:9-45:20
 55            android:name="com.local.androiddrop.RestartReceiver"
-55-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:38:13-44
+55-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:38:13-44
 56            android:enabled="true"
-56-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:39:13-35
+56-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:39:13-35
 57            android:exported="true" >
-57-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:40:13-36
+57-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:40:13-36
 58            <intent-filter>
-58-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:41:13-44:29
+58-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:41:13-44:29
 59                <action android:name="android.intent.action.BOOT_COMPLETED" />
-59-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:42:17-79
-59-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:42:25-76
+59-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:42:17-79
+59-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:42:25-76
 60                <action android:name="com.local.androiddrop.RESTART" />
-60-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:43:17-72
-60-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:43:25-69
+60-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:43:17-72
+60-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:43:25-69
 61            </intent-filter>
 62        </receiver>
 63
 64        <provider
-64-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:47:9-55:20
+64-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:47:9-55:20
 65            android:name="androidx.core.content.FileProvider"
-65-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:48:13-62
+65-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:48:13-62
 66            android:authorities="com.local.androiddrop.fileprovider"
-66-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:49:13-69
+66-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:49:13-69
 67            android:exported="false"
-67-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:50:13-37
+67-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:50:13-37
 68            android:grantUriPermissions="true" >
-68-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:51:13-47
+68-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:51:13-47
 69            <meta-data
-69-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:52:13-54:54
+69-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:52:13-54:54
 70                android:name="android.support.FILE_PROVIDER_PATHS"
-70-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:53:17-67
+70-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:53:17-67
 71                android:resource="@xml/file_paths" />
-71-->/home/snarl/AndroidDropApp/app/src/main/AndroidManifest.xml:54:17-51
+71-->/home/snarl/SnarlDrop-Release/android/app/src/main/AndroidManifest.xml:54:17-51
 72        </provider>
 73        <provider
 73-->[androidx.emoji2:emoji2:1.2.0] /home/snarl/.gradle/caches/transforms-3/ebd7e8b0739ea5852a86f1ec4bdee03d/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20

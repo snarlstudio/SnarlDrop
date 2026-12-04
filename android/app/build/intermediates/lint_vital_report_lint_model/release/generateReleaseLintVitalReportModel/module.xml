@@ -1,6 +1,6 @@
 <lint-module
     format="1"
-    dir="/home/snarl/AndroidDropApp/app"
+    dir="/home/snarl/SnarlDrop-Release/android/app"
     name=":app"
     type="APP"
     maven="AndroidDrop:app:"
