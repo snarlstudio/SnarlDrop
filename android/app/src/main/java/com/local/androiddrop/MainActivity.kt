@@ -12,6 +12,14 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.os.Bundle
+import java.util.Locale
+import java.util.Date
+import java.text.SimpleDateFormat
+import androidx.core.content.FileProvider
+import android.widget.Toast
+import android.webkit.MimeTypeMap
+import android.os.Environment
+import android.app.AlertDialog
 import java.io.FileOutputStream
 import java.io.File
 import android.provider.OpenableColumns
@@ -183,6 +191,11 @@ class MainActivity : AppCompatActivity() {
         sendCard.addView(btnSendFiles)
         sendCard.addView(spacer)
         sendCard.addView(btnSendFolder)
+        val btnReceived = Button(this).apply {
+            text = "📂 File Masuk (SnarlDrop)"
+            setOnClickListener { showReceivedFilesDialog() }
+        }
+        sendCard.addView(btnReceived)
         container.addView(sendCard)
 
         val logHeader = TextView(this).apply {
@@ -423,6 +436,106 @@ class MainActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) perms.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
         val missing = perms.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
         if (missing.isNotEmpty()) ActivityCompat.requestPermissions(this, missing.toTypedArray(), 100)
+    }
+
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        if (intent != null) handleIncomingNotificationIntent(intent)
+    }
+
+    private fun handleIncomingNotificationIntent(intent: Intent?) {
+        val path = intent?.getStringExtra("received_file_path")
+        if (!path.isNullOrEmpty()) {
+            val f = File(path)
+            if (f.exists()) {
+                openReceivedFile(f)
+                return
+            }
+        }
+        if (intent?.getBooleanExtra("open_received", false) == true) {
+            showReceivedFilesDialog()
+        }
+    }
+
+    private fun getSnarlDropDir(): File {
+        val dl = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        val dir = File(dl, "SnarlDrop")
+        if (!dir.exists()) dir.mkdirs()
+        return dir
+    }
+
+    private fun formatFileSize(bytes: Long): String {
+        return when {
+            bytes < 1024 -> "$bytes B"
+            bytes < 1024 * 1024 -> String.format(Locale.getDefault(), "%.1f KB", bytes / 1024.0)
+            bytes < 1024 * 1024 * 1024 -> String.format(Locale.getDefault(), "%.1f MB", bytes / (1024.0 * 1024.0))
+            else -> String.format(Locale.getDefault(), "%.2f GB", bytes / (1024.0 * 1024.0 * 1024.0))
+        }
+    }
+
+    private fun showReceivedFilesDialog(dir: File = getSnarlDropDir()) {
+        val files = dir.listFiles()?.sortedByDescending { it.lastModified() } ?: emptyList()
+        if (files.isEmpty()) {
+            AlertDialog.Builder(this)
+                .setTitle("📂 File Masuk (${dir.name})")
+                .setMessage("Belum ada file di ${dir.absolutePath}")
+                .setPositiveButton("Buka File Manager") { _, _ -> openInSystemFileManager() }
+                .setNegativeButton("Tutup", null)
+                .show()
+            return
+        }
+
+        val fmt = SimpleDateFormat("dd/MM HH:mm", Locale.getDefault())
+        val labels = files.map { f ->
+            val timeStr = fmt.format(Date(f.lastModified()))
+            if (f.isDirectory) {
+                "📁 ${f.name}  •  $timeStr"
+            } else {
+                "📄 ${f.name} (${formatFileSize(f.length())})  •  $timeStr"
+            }
+        }.toTypedArray()
+
+        AlertDialog.Builder(this)
+            .setTitle("📂 File Masuk (${files.size} item)")
+            .setItems(labels) { _, which ->
+                openReceivedFile(files[which])
+            }
+            .setPositiveButton("Buka File Manager") { _, _ -> openInSystemFileManager() }
+            .setNeutralButton("🔄 Muat Ulang") { _, _ -> showReceivedFilesDialog(dir) }
+            .setNegativeButton("Tutup", null)
+            .show()
+    }
+
+    private fun openReceivedFile(file: File) {
+        if (file.isDirectory) {
+            showReceivedFilesDialog(file)
+            return
+        }
+        try {
+            val uri = FileProvider.getUriForFile(this, "com.local.androiddrop.fileprovider", file)
+            val ext = file.extension.lowercase(Locale.getDefault())
+            val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "*/*"
+            val viewIntent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, mime)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(Intent.createChooser(viewIntent, "Buka ${file.name}"))
+        } catch (e: Exception) {
+            Toast.makeText(this, "Tidak ada aplikasi pembuka untuk ${file.name}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun openInSystemFileManager() {
+        try {
+            val intent = Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+        } catch (_: Exception) {
+            Toast.makeText(this, "Lokasi: Download/SnarlDrop", Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onDestroy() {

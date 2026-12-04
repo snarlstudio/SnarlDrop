@@ -15,8 +15,8 @@ android {
         applicationId "com.local.androiddrop"
         minSdk 26
         targetSdk 34
-        versionCode 18
-        versionName "4.5-wifi"
+        versionCode 20
+        versionName "4.7-wifi"
     }
 
     signingConfigs {
